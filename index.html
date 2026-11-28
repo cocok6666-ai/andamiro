@@ -1809,7 +1809,7 @@ let _pws=null,_pn=null,_pt=null,_pp=0,_pr=0;
 function showPresence(){ const el=document.getElementById('pnow'); if(!el) return;
   if(_pn==null){ el.hidden=true; return; }
   el.hidden=false; document.getElementById('pn1').textContent=_pn.toLocaleString('ko-KR');
-  const t=document.getElementById('pt'); t.hidden=(_pt==null); if(_pt!=null) document.getElementById('pn2').textContent=_pt.toLocaleString('ko-KR'); }
+  const t=document.getElementById('pt'); t.hidden=(_pt==null); if(_pt!=null) document.getElementById('pn2').textContent=_pt.toLocaleString('ko-KR'); try{ fitAbout(); }catch(e){} }
 function presenceOpen(){
   if(!PRESENCE_WS||_pws||document.hidden) return;
   let ws; try{ ws=new WebSocket(PRESENCE_WS); }catch(e){ return; }
@@ -3986,8 +3986,20 @@ function initWcat(){
 
 /* ---------- 라우팅 (#이름) ---------- */
 let aboutT=null;
+function fitAbout(){
+  const box=document.querySelector('.about'); if(!box) return;
+  const cs=getComputedStyle(box); const avail=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-2;
+  if(avail<=0) return;
+  box.querySelectorAll('.a2 span,.adf1,.aex,.pnow').forEach(el=>{
+    el.style.zoom=''; el.style.width='max-content'; el.style.maxWidth='none';
+    const nat=el.getBoundingClientRect().width; el.style.width=''; el.style.maxWidth='';
+    if(nat>avail) el.style.zoom=(avail/nat).toFixed(3);
+  });
+}
+window.addEventListener('resize',()=>{ try{ fitAbout(); }catch(e){} });
+try{ document.fonts&&document.fonts.ready.then(()=>{ try{ fitAbout(); }catch(e){} }); }catch(e){}
 function startAbout(){
-  clearInterval(aboutT); const a=document.getElementById('ab0'), b=document.getElementById('ab1'); if(!a||!b) return;
+  clearInterval(aboutT); setTimeout(fitAbout,0); setTimeout(fitAbout,600); const a=document.getElementById('ab0'), b=document.getElementById('ab1'); if(!a||!b) return;
   let k=0; aboutT=setInterval(()=>{ if(!document.getElementById('ab0')){ clearInterval(aboutT); return; } k^=1; a.classList.toggle('on',!k); b.classList.toggle('on',!!k); },5000);
 }
 function route(){
