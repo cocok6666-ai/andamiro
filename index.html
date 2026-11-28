@@ -739,9 +739,9 @@ body:has(.fgs),body:has(.fitwrap),body:has(.i3wrap),body:has(.o-wrap){overflow:h
 @keyframes tpFin{0%,100%{transform:translateY(4px) scale(1)}35%{transform:translateY(-8px) scale(1.15) rotate(-8deg)}55%{transform:translateY(3px) scale(.92)}}
 /* 속담이야기 터치 안내: 둥근 물결이 바깥으로 퍼지는 아이콘 */
 .fcard .go .fg.rp{position:relative;width:1em;height:1em;animation:none;filter:none;display:block}
-.fcard .go .fg.rp u{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(255,255,255,.95);box-shadow:0 0 6px rgba(0,0,0,.35);opacity:0;transform:scale(.15);animation:tpRip 1.8s ease-out infinite}
+.fcard .go .fg.rp u{position:absolute;inset:0;border-radius:50%;border:3px solid var(--rc,rgba(255,255,255,.95));box-shadow:0 0 6px rgba(0,0,0,.35);opacity:0;transform:scale(.15);animation:tpRip 1.8s ease-out infinite}
 .fcard .go .fg.rp u:nth-child(2){animation-delay:.6s}
-.fcard .go .fg.rp u:nth-child(3){inset:34%;border:0;background:#fff;opacity:1;transform:none;animation:tpDot 1.8s ease-in-out infinite;box-shadow:0 0 6px rgba(0,0,0,.4)}
+.fcard .go .fg.rp u:nth-child(3){inset:34%;border:0;background:var(--rc,#fff);opacity:1;transform:none;animation:tpDot 1.8s ease-in-out infinite;box-shadow:0 0 6px rgba(0,0,0,.4)}
 @keyframes tpRip{0%{opacity:.95;transform:scale(.15)}100%{opacity:0;transform:scale(1.7)}}
 @keyframes tpDot{0%,100%{transform:scale(1)}50%{transform:scale(.8)}}
 .fgr.rp{position:relative;display:inline-block;width:1em;height:1em;animation:none;filter:none;vertical-align:-.15em}
@@ -1674,6 +1674,11 @@ html:has(.mscn){scroll-snap-type:y proximity}
 .gtile.gimg{background:linear-gradient(rgba(84,200,108,.5),rgba(46,150,78,.5)),var(--bi) var(--bp,50%) 50%/cover no-repeat,var(--c1)!important;box-shadow:0 5px 0 #2E8B4A!important;border:2px solid rgba(255,255,255,.55)}
 .gtile.gimg b,.hubfit .gtile.gimg b{text-shadow:0 3px 0 rgba(10,70,30,.8),0 0 14px rgba(10,70,30,.75)}
 .gtile.gimg small,.hubfit .gtile.gimg small{text-shadow:0 1px 4px rgba(10,60,25,.95)}
+/* 순우리말 나의 실력 확인하기: 제목 정렬 반대쪽 끝에 물결 아이콘 */
+.fg2[data-g="w-check"] .fgrid.n5 .fcard .go{display:flex!important;position:absolute;top:50%;bottom:auto;margin:0;transform:translateY(-50%);right:16px;left:auto;z-index:2;--rc:var(--ac,#4B3F8F)}
+.fg2[data-g="w-check"] .fgrid.n5 .fcard:nth-child(even) .go{left:16px;right:auto}
+.fg2[data-g="w-check"] .fgrid.n5 .fcard .go .fg.rp{font-size:clamp(28px,4.2dvh,36px)}
+.fg2[data-g="w-check"] .fgrid.n5 .fcard .go .fg.rp u{box-shadow:0 0 5px rgba(255,255,255,.95)}
 </style>
 </head>
 <body>
@@ -1766,7 +1771,7 @@ function initDaily(){
     const cycle=()=>{
       if(!document.getElementById('daily')){ clearInterval(iv); return; }
       put(bal,H[0],'p'); off(bal,0,10000);
-      clearTimeout(tm); tm=setTimeout(()=>{ put(bal2,H[1],'w'); off(bal2,1,10000); },10000);
+      clearTimeout(tm); tm=setTimeout(()=>{ put(bal2,H[1],'w'); off(bal2,1,10000); },4000);
     };
     bal.onclick=bal2.onclick=e=>{ e.stopPropagation(); e.currentTarget.hidden=true; };
     cycle(); iv=setInterval(cycle,20000);
@@ -1929,7 +1934,7 @@ function viewFindHome(g,m,k){
     const c2=g.items.map((it,i)=>{ const c=pal[i%pal.length];
       return `<button class="fcard ${m.cls}${k!=='proverb'&&WTH[g.id]?' th-'+WTH[g.id]:''}${k==='proverb'&&PIMG[it.id]?' pimg':''}" data-go="${it.id}" style="--c1:${c[0]};--c2:${c[1]};--pat:var(${i%2?'--pat-diaw':'--pat-dot'});${k==='proverb'?pstS(it.id):''}"><span class="fico${WIC[it.id]?' wi':''}">${wico(it.id,it.ic)}</span><b>${esc(it.title)}</b><small>${esc(it.desc)}</small>${it.status==='done'?'':'<span class="soon">준비 중</span>'}<span class="go fgfin"><i class="fg rp"><u></u><u></u><u></u></i></span></button>`; }).join('');
     const par=g.parent?groupIndex[g.parent].g:null;
-    return `<div class="screen fgs fg2 g${n}">${bar([['처음','home'],[m.short,k],...(par?[[par.title,par.id]]:[]),[g.title]],m.cls)}
+    return `<div class="screen fgs fg2 g${n}" data-g="${g.id}">${bar([['처음','home'],[m.short,k],...(par?[[par.title,par.id]]:[]),[g.title]],m.cls)}
     <div class="lbanner fhero ${m.cls}${T.length?'':' notile'}${GBG[g.id]&&k==='proverb'?' himg':''}"${GBG[g.id]&&k==='proverb'?` style="--bi:url(${GBG[g.id][0]});--bp:${GBG[g.id][1]}%"`:''}>${T.length?`<div class="fhart" aria-hidden="true">${T.map((t,x)=>`<i class="ft ${'abcd'[x]}">${t}</i>`).join('')}</div>`:''}<h2>${wico(g.id,GIC[g.id]||'🔎')} ${esc(g.title)}</h2><p class="lead">${esc(FSRC[g.id]||'')}</p></div>
     <div class="fgrid f2 n${n}">${c2}</div></div>`;
   }
@@ -3975,7 +3980,7 @@ function initWcat(){
 let aboutT=null;
 function startAbout(){
   clearInterval(aboutT); const a=document.getElementById('ab0'), b=document.getElementById('ab1'); if(!a||!b) return;
-  let k=0; aboutT=setInterval(()=>{ if(!document.getElementById('ab0')){ clearInterval(aboutT); return; } k^=1; a.classList.toggle('on',!k); b.classList.toggle('on',!!k); },10000);
+  let k=0; aboutT=setInterval(()=>{ if(!document.getElementById('ab0')){ clearInterval(aboutT); return; } k^=1; a.classList.toggle('on',!k); b.classList.toggle('on',!!k); },4000);
 }
 function route(){
   let h = (location.hash||'').slice(1) || 'home';
