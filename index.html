@@ -1692,6 +1692,8 @@ html:has(.mscn){scroll-snap-type:y proximity}
 .daily .dbal.c{text-shadow:0 0 3px rgba(255,255,255,.95),0 0 6px rgba(255,255,255,.8)}
 .daily .dbal.c .ds{color:#1f160a!important;font-weight:600}
 .daily .dbal.c strong em{color:#4a3d22!important;font-weight:600}
+.gtile.gimg{position:relative}
+.gtile.gimg .te,.gtile.gimg .te:has(.wic){position:absolute!important;top:7px;left:7px;margin:0!important;align-self:auto!important;grid-row:auto!important;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
 </style>
 </head>
 <body>
@@ -1861,8 +1863,8 @@ const PIMG={'p-meaning':['data/pic/079.webp',50],'p-origin':['data/pic/066.webp'
 const stl=u=>u.replace('data/pic/','data/pic/s/').replace('.webp','.jpg');
 const pstS=id=>PIMG[id]?`--bi:url(${stl(PIMG[id][0])});--bp:${PIMG[id][1]}%`:'';
 const pst=id=>PIMG[id]?`--bi:url(${PIMG[id][0]});--bp:${PIMG[id][1]}%`:'';
-const GBG={'p-intro':['data/pic/052.webp',50],'p-find':['data/pic/109.webp',50],'p-media':['data/pic/026.webp',50],'p-quiz':['data/pic/022.webp',50]};
-const WIC={'w-find':'cards','w-right':'note','w-media':'film','w-check':'trophy','w-f-char':'cards','w-f-cat':'folder','w-learn':'book','w-tricky':'warn','w-video':'film','w-q-fix':'note','w-q-cho':'cards2','w-q-match':'pin','w-q-wall':'brick','w-q-test':'medal','p-intro':'glass','p-find':'mag','p-media':'film','p-quiz':'trophy','p-meaning':'glass','p-origin':'cal','p-good':'medal','p-f-word':'mag','p-f-nature':'folder','p-f-moral':'compass','p-f-zodiac':'cal','p-video':'film','p-g-emoji':'cards','p-g-2':'pin','p-g-3':'frog','p-g-4':'balloon','p-q-fill':'note','p-q-pic':'glass','p-q-test':'alarm'};
+const GBG={'p-intro':['data/pic/052.webp',50],'p-find':['data/pic/109.webp',50],'p-media':['data/pic/006.webp',92],'p-quiz':['data/pic/022.webp',50]};
+const WIC={'w-find':'cards','w-right':'note','w-media':'film','w-check':'trophy','w-f-char':'cards','w-f-cat':'folder','w-learn':'book','w-tricky':'warn','w-video':'film','w-q-fix':'note','w-q-cho':'cards2','w-q-match':'pin','w-q-wall':'brick','w-q-test':'medal','p-intro':'book','p-find':'mag','p-media':'film','p-quiz':'trophy','p-meaning':'glass','p-origin':'cal','p-good':'medal','p-f-word':'mag','p-f-nature':'folder','p-f-moral':'compass','p-f-zodiac':'cal','p-video':'film','p-g-emoji':'cards','p-g-2':'pin','p-g-3':'frog','p-g-4':'balloon','p-q-fill':'note','p-q-pic':'glass','p-q-test':'alarm'};
 const wico=(id,fb)=>WIC[id]?`<img class="wic" src="data/ico/${WIC[id]}.webp" alt="" draggable="false">`:fb;
 const WTH={'w-find':'find','w-right':'right','w-media':'media','w-check':'check'};
 function viewHub(k){
