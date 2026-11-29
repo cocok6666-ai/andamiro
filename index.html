@@ -1696,6 +1696,8 @@ html:has(.mscn){scroll-snap-type:y proximity}
 .gtile.gimg .te,.gtile.gimg .te:has(.wic){position:absolute!important;top:7px;left:7px;margin:0!important;align-self:auto!important;grid-row:auto!important;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
 .fg2[data-g="p-quiz"] .fcard.pimg{background:var(--bi) var(--bp,50%) 50%/cover no-repeat!important}
 .fg2[data-g="p-quiz"] .fcard.pimg b{text-shadow:0 2px 0 rgba(40,20,5,.9),0 0 8px rgba(40,20,5,.9),0 0 16px rgba(40,20,5,.7)}
+.shbtn{align-self:center!important;margin:6px auto!important;width:68%!important;max-width:240px;padding:11px 14px!important;border:0!important;border-radius:999px!important;font-weight:800!important;font-size:16px!important;letter-spacing:.02em;color:#fff!important;text-shadow:0 1px 2px rgba(120,40,0,.55);background:linear-gradient(180deg,#FFB547,#FF7A1A)!important;box-shadow:0 4px 0 #C85A0B,0 8px 14px rgba(200,90,11,.35),inset 0 2px 0 rgba(255,255,255,.55)!important;cursor:pointer;display:block;text-align:center}
+.shbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #C85A0B,0 3px 6px rgba(200,90,11,.3),inset 0 2px 0 rgba(255,255,255,.4)!important}
 </style>
 </head>
 <body>
@@ -3624,11 +3626,11 @@ function renderTest(k){ TXK=k||'p'; const C=txC();
 function shareScore(btnId,name,score){
   try{
     const b=document.getElementById(btnId); if(!b||!b.parentNode||document.getElementById('gshare')) return;
-    const x=document.createElement('button'); x.className='gr-sub'; x.id='gshare'; x.textContent='📣 친구에게 도전장 보내기';
+    const x=document.createElement('button'); x.className='gr-sub shbtn'; x.id='gshare'; x.textContent='📣 친구에게 자랑하기';
     const bt=b.parentNode, menu=bt.querySelector('.gr-sub'); bt.insertBefore(x,menu);
     x.onclick=async()=>{
-      const url=location.origin+location.pathname, text=`안다미로 ${name}에서 ${score}점 받았어! 내 점수 이길 수 있어? 😏`;
-      try{ if(navigator.share){ await navigator.share({title:'안다미로 도전장',text,url}); return; } await navigator.clipboard.writeText(text+' '+url); x.textContent='✅ 복사했어요! 친구에게 붙여넣기 해요'; }catch(e){}
+      const url=location.origin+location.pathname, text=`안다미로 ${name}에서 ${score}점 받았당! 같이 해볼래?`;
+      try{ if(navigator.share){ await navigator.share({title:'안다미로',text,url}); return; } await navigator.clipboard.writeText(text+' '+url); x.textContent='✅ 복사했어요! 친구에게 붙여넣기 해요'; }catch(e){}
     };
   }catch(e){}
 }
@@ -3738,15 +3740,15 @@ function initTest(k){
       ${revenge?'':txBadges(bestNow,newB)}
       <div class="rs-bt"><button class="cta pv" id="tagain">${revenge?'새 시험지로 도전 ✏️':cta}</button>
       ${wn>0?`<button class="rs-rv" id="trev">😏 틀린 ${wn}문제만 다시 붙어 보기</button>`:''}
-      <button class="rs-sub" id="tshare">📣 친구에게 도전장 보내기</button>
+      <button class="rs-sub shbtn" id="tshare">📣 친구에게 자랑하기</button>
       <button class="rs-sub2" data-go="${C.menu}">‹ ${C.menuT}</button></div></div>`;
     el.scrollIntoView({block:'start',behavior:'smooth'});
     gmSnd(sc>=60?'end':'no'); if(sc>=80) confetti(sc===100?46:26);
     document.getElementById('tagain').onclick=()=>{ gmSnd('x'); window.scrollTo(0,0); begin(null); };
     const rv=document.getElementById('trev'); if(rv) rv.onclick=()=>{ window.scrollTo(0,0); begin(wrongs.map(q=>({id:q.id,ty:q.ty,q:q.q,s:q.s,h:q.h,o:q.o,x:q.x}))); };
     document.getElementById('tshare').onclick=async()=>{
-      const url=location.origin+location.pathname, text=`안다미로 ${C.name}에서 ${sc}점 받았어! 내 점수 이길 수 있어? 😏`;
-      try{ if(navigator.share){ await navigator.share({title:'안다미로 도전장',text,url}); return; } await navigator.clipboard.writeText(text+' '+url); const b=document.getElementById('tshare'); b.textContent='✅ 복사했어요! 친구에게 붙여넣기 해요'; }catch(e){}
+      const url=location.origin+location.pathname, text=`안다미로 ${C.name}에서 ${sc}점 받았당! 같이 해볼래?`;
+      try{ if(navigator.share){ await navigator.share({title:'안다미로',text,url}); return; } await navigator.clipboard.writeText(text+' '+url); const b=document.getElementById('tshare'); b.textContent='✅ 복사했어요! 친구에게 붙여넣기 해요'; }catch(e){}
     };
   }
   intro();
