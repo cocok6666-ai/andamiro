@@ -2928,7 +2928,8 @@ function initBalloon(){
     const q=S.qs[S.r]; S.q=q; S.t=0; S.gt=undefined; S.mist=0; S.slow=0; S.T=TT[S.r]; S.over=false;
     const dec=gmShuf(S.pool.filter(x=>x.t!==q.t&&x.m!==q.m)).slice(0,3);
     const items=gmShuf([{t:q.t,c:1}].concat(dec.map(d=>({t:d.t,c:0}))));
-    const lanes=gmShuf([0,1,2,0,1,2]).slice(0,4);
+    { const ci=items.findIndex(x=>x.c); if(ci>1){ const j=Math.random()<.5?0:1; [items[ci],items[j]]=[items[j],items[ci]]; } } // 정답 풍선은 처음 두 개 안에 나오게
+    const lanes=gmShuf([0,1,2]).concat([Math.random()*3|0]);
     say(`${hud()}<div class="sb-mean" id="bmn"><small>📖 이 뜻에 맞는 속담은?</small>${esc(q.m)}</div>
       <div class="bl-field" id="blf"><i class="bl-cl c1">☁️</i><i class="bl-cl c2">☁️</i><i class="bl-cl c3">☁️</i><div class="bl-ice">❄️</div></div>`);
     const f=document.getElementById('blf'), W=f.clientWidth, H=f.clientHeight, bw=Math.min(112,W*0.32), bh=bw*1.16;
@@ -2961,7 +2962,7 @@ function initBalloon(){
     let k=1; if(S.slow>0){ S.slow-=dt; k=.35; if(S.slow<=0) S.f.classList.remove('slow'); }
     for(const b of S.bs){
       if(!b.on) continue;
-      if(b.delay>0){ b.delay-=dt*k; if(b.delay>0) continue; b.e.style.visibility='visible'; }
+      if(b.e.style.visibility==='hidden'){ if(b.delay>0){ b.delay-=dt*k; if(b.delay>0) continue; } b.e.style.visibility='visible'; }
       const sf=b.pat==='dash'?0.6+1.2*b.p*b.p:b.pat==='surge'?1+0.55*Math.sin(b.p*14+b.ph):1;
       b.p+=dt*k*sf/S.T;
       const y=S.H-b.p*(S.H+S.bh), p=b.p, xl=10, rg=Math.max(10,S.W-S.bw-20), c0=b.lane/2;
