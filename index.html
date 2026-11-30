@@ -1698,7 +1698,7 @@ html:has(.mscn){scroll-snap-type:y proximity}
 .fg2[data-g="p-quiz"] .fcard.pimg b{text-shadow:0 2px 0 rgba(40,20,5,.9),0 0 8px rgba(40,20,5,.9),0 0 16px rgba(40,20,5,.7)}
 .shbtn{align-self:center!important;margin:6px auto!important;width:68%!important;max-width:240px;padding:11px 14px!important;border:0!important;border-radius:999px!important;font-weight:800!important;font-size:16px!important;letter-spacing:.02em;color:#fff!important;text-shadow:0 1px 2px rgba(120,40,0,.55);background:linear-gradient(180deg,#FFB547,#FF7A1A)!important;box-shadow:0 4px 0 #C85A0B,0 8px 14px rgba(200,90,11,.35),inset 0 2px 0 rgba(255,255,255,.55)!important;cursor:pointer;display:block;text-align:center}
 .shbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #C85A0B,0 3px 6px rgba(200,90,11,.3),inset 0 2px 0 rgba(255,255,255,.4)!important}
-.hsrc span{text-wrap:balance}.hsrc span .nw{font-weight:inherit;white-space:nowrap}
+.hsrc span{text-wrap:wrap;word-break:keep-all;overflow-wrap:normal}
 </style>
 </head>
 <body>
@@ -1888,7 +1888,7 @@ function viewHub(k){
     <div class="hsrc ${m.cls}"><div><i>📚 출처</i><span>${nwTok(src[0])}</span></div><div><i>🎒 대상</i><span>${nwTok(src[1])}</span></div></div></div>`;
 }
 
-function nwTok(t){ return t.replace(/\(CC BY-SA 2\.0 KR\)에서/,'<b class="nw">(CC BY-SA 2.0 KR)에서</b>').replace(/([\d,]+여 개)/,'<b class="nw">$1</b>'); }
+function nwTok(t){ return t.replace(/\)에서/,')\u2060에서').replace(/(여) (개)/,'$1\u00a0$2'); }
 const INTRO3=[
   {id:'p-meaning',n:'①',t:'속담의 뜻',q:'“식은 죽 먹기”, 정말 죽을 먹는 이야기일까요?',c:['#FFD9A0','#FFB66B'],ink:'#5a2d0c',art:[['💬',-6,'a'],['🍚',10,'b'],['❓',-12,'c']]},
   {id:'p-origin',n:'②',t:'속담의 유래',q:'“믿는 도끼에 발등 찍힌다”, 어떤 이야기에서 나왔을까요?',c:['#F7B7A3','#E9826A'],ink:'#521d10',art:[['🏺',-8,'a'],['📜',8,'b'],['🪓',-14,'c']]},
