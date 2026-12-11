@@ -619,6 +619,10 @@ body:has(#gmz.res){overflow:hidden;overscroll-behavior:none}
 .screen .lbanner.tint,.screen .fhead.tint{background:linear-gradient(112deg,transparent 0 70%,rgba(0,0,0,.16) 70% 100%),radial-gradient(circle at 90% 10%,rgba(255,240,200,.38),transparent 48%),var(--pat-sg),linear-gradient(135deg,var(--h1),var(--h2))}
 .screen[style] .nav .cur,.screen[style] .nav.wd .cur{background:var(--pv)}
 .gtile{box-shadow:0 5px 0 var(--m,rgba(0,0,0,.10))}.gtile b{color:var(--m,inherit)}.gtile .gar{background:var(--m,rgba(255,255,255,.55));color:#fff}
+#updbar{position:fixed;left:0;right:0;bottom:0;z-index:210;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;animation:upslide .35s ease-out}@keyframes upslide{from{transform:translateY(100%)}to{transform:none}}
+#updbar .upbx{width:100%;max-width:440px;background:#FFF9EC;border:2px solid #E7C98A;border-radius:20px;box-shadow:0 8px 24px rgba(0,0,0,.3);padding:10px 10px 10px 14px;display:flex;align-items:center;gap:10px}
+#updbar .upem{font-size:28px}#updbar .upt{flex:1;display:flex;flex-direction:column;line-height:1.3;text-align:left}#updbar .upt b{white-space:nowrap;font-size:16px;color:var(--pv-deep)}#updbar .upt small{font-size:13px;color:var(--mute)}
+#updbar button{border-radius:14px;font-weight:700}#updbar #updgo{background:var(--pv);color:#fff;font-size:16px;padding:12px 16px;white-space:nowrap}#updbar #updlt{background:transparent;color:var(--mute);font-size:18px;padding:8px}
 #exitdlg{position:fixed;inset:0;z-index:200;background:rgba(40,25,10,.5);display:flex;align-items:center;justify-content:center;padding:24px;animation:exfade .2s}
 #exitdlg .exbox{background:#FFF9EC;border-radius:24px;padding:22px 20px 18px;width:100%;max-width:320px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.35);border:2px solid #E7C98A;display:flex;flex-direction:column;gap:6px;animation:egpop .35s both cubic-bezier(.2,1.5,.4,1)}
 #exitdlg .exem{font-size:44px}#exitdlg b{font-family:var(--display);font-weight:400;font-size:22px;color:var(--pv-deep)}#exitdlg small{font-size:14px;color:var(--mute)}
@@ -4105,8 +4109,16 @@ document.addEventListener('click',e=>{
 },true);
 if('serviceWorker' in navigator){
   let hadSW=!!navigator.serviceWorker.controller, rl=false;
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(hadSW&&!rl){ rl=true; location.reload(); } hadSW=true; });
-  window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{ r.update().catch(()=>{}); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) r.update().catch(()=>{}); }); }).catch(()=>{}); });
+  function showUpdate(){
+    if(document.getElementById('updbar')) return;
+    const d=document.createElement('div'); d.id='updbar'; d.setAttribute('role','alertdialog');
+    d.innerHTML='<div class="upbx"><span class="upem">🎉</span><div class="upt"><b>새 버전이 나왔어요!</b><small>눌러서 최신 버전으로 업데이트하세요.</small></div><button type="button" id="updgo">업데이트</button><button type="button" id="updlt" aria-label="나중에">✕</button></div>';
+    document.body.appendChild(d);
+    document.getElementById('updgo').onclick=()=>{ if(rl) return; rl=true; d.querySelector('.upt small').textContent='업데이트하는 중…'; location.reload(); };
+    document.getElementById('updlt').onclick=()=>d.remove();
+  }
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(hadSW&&!rl) showUpdate(); hadSW=true; });
+  window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{ r.update().catch(()=>{}); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) r.update().catch(()=>{}); }); setInterval(()=>{ r.update().catch(()=>{}); },1200000); }).catch(()=>{}); });
 }
 </script>
 </body>
